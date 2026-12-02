@@ -1,0 +1,49 @@
+/*
+ * Styles de la landing. tokens.css et site.css sont copiés tels quels depuis le lab (design/specs/site-kit.md) :
+ * ne pas les modifier ici. Seuls les @font-face et la base de page vivent dans ce fichier.
+ */
+@import 'tailwindcss';
+/* En couche : les utilitaires Tailwind doivent pouvoir ajuster les classes .jo-type-*. */
+@import './tokens.css' layer(components);
+@import './site.css';
+
+@font-face {
+  font-family: 'Geist Variable';
+  src: url('/fonts/geist-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono Variable';
+  src: url('/fonts/geist-mono-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  html {
+    background: var(--jo-bg);
+  }
+
+  body {
+    margin: 0;
+    background: var(--jo-bg);
+    color: var(--jo-text);
+    font-family: var(--jo-font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Le menu compact se ferme par l'attribut `hidden`, que les classes `grid` ne doivent pas écraser. */
+  [hidden] {
+    display: none !important;
+  }
+}
+
+/* Les captures du Résultat existent en sombre et en clair : seule celle du thème courant s'affiche. */
+:root[data-theme='light'] .jo-only-dark,
+:root:not([data-theme='light']) .jo-only-light {
+  display: none;
+}
