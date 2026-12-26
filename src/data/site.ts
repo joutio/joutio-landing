@@ -106,7 +106,7 @@ export interface Feature {
 
 export const MODES: readonly Feature[] = [
   { icon: "globe-hemisphere-west", title: "Joueur au hasard", text: "Un adversaire de ton niveau en quelques secondes. La partie compte pour ton Elo." },
-  { icon: "user-plus", title: "Défier un ami", text: "Choisis un joueur que tu suis. Il a une heure pour accepter." },
+  { icon: "user-plus", title: "Défier un ami", text: "Choisis un joueur que tu suis. Il a une journée pour accepter." },
   { icon: "link", title: "Salon privé", text: "Partage un lien ou un QR code, jouez dès que vous êtes deux." },
   { icon: "robot", title: "Entraînement", text: "Contre le bot, en facile, normal ou difficile. Sans Elo en jeu." },
 ];
