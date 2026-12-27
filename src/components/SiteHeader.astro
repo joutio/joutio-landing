@@ -18,7 +18,7 @@ import { cn } from "../lib/cn";
 ---
 
 <header class="sticky top-0 z-30" data-site-header>
-  <div class="border-b border-jo-border bg-jo-glass backdrop-blur-xl">
+  <div class="border-b border-jo-border jo-glass">
     <SiteInner class="flex h-16 items-center gap-4">
       <a href="/" class="jo-focus rounded-jo-sm" aria-label="Joutio, accueil">
         <Logo variant="lockup" size={28} />
@@ -60,7 +60,7 @@ import { cn } from "../lib/cn";
     id="jo-site-menu"
     aria-label="Menu"
     hidden
-    class="absolute inset-x-0 top-full h-[calc(var(--jo-site-viewport,100dvh)-4rem)] overflow-y-auto bg-jo-bg/95 backdrop-blur-xl @5xl:hidden"
+    class="absolute inset-x-0 top-full h-[calc(var(--jo-site-viewport,100dvh)-4rem)] overflow-y-auto bg-jo-bg @5xl:hidden"
   >
     <SiteInner class="grid gap-1 py-6">
       {
