@@ -26,8 +26,9 @@ const FRAMES: Record<Tier, { inset: number; spin?: number; counter?: number; pul
 };
 const { inset, spin, counter, pulse } = FRAMES[tier];
 const base = `/brand/frame/frame-${tier.toLowerCase()}`;
-const layer = "pointer-events-none absolute max-w-none";
-const layerStyle = (duration?: number) => `inset:-22%;width:144%;height:144%;${duration ? `--jo-frame-duration:${duration}ms` : ""}`;
+// La boîte des calques coupe les coins de ceux qui tournent : sinon la rangée défilable change de largeur en continu.
+const layer = "absolute inset-0 size-full max-w-none";
+const layerStyle = (duration?: number) => (duration ? `--jo-frame-duration:${duration}ms` : "");
 import { cn } from "../lib/cn";
 ---
 
@@ -35,12 +36,12 @@ import { cn } from "../lib/cn";
   {tier === "FER" ? (
     <span class="absolute inset-0 rounded-jo-full" style="background-color: var(--jo-tier-fer)" />
   ) : (
-    <Fragment>
+    <span aria-hidden="true" class="pointer-events-none absolute overflow-clip" style="inset:-22%">
       {pulse && <img src={`${base}-halo.svg`} alt="" aria-hidden="true" class={cn(layer, "jo-frame-pulse")} style={layerStyle()} />}
       <img src={`${base}.svg`} alt="" aria-hidden="true" class={layer} style={layerStyle()} />
       {spin && <img src={`${base}-spin.svg`} alt="" aria-hidden="true" class={cn(layer, "jo-frame-spin")} style={layerStyle(spin)} />}
       {counter && <img src={`${base}-counter.svg`} alt="" aria-hidden="true" class={cn(layer, "jo-frame-counter")} style={layerStyle(counter)} />}
-    </Fragment>
+    </span>
   )}
   <span class="absolute overflow-hidden rounded-jo-full" style={`inset:${inset * 100}%`}>
     <img src={src} alt={name} class="size-full rounded-jo-full object-cover" loading="lazy" />

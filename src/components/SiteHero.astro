@@ -20,7 +20,7 @@ import { cn } from "../lib/cn";
 ---
 
 <section class="overflow-hidden pt-10 pb-14 @5xl:pt-20 @5xl:pb-24">
-  <SiteInner class="grid items-center gap-12 @5xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] @5xl:gap-8">
+  <SiteInner class="grid grid-cols-[minmax(0,1fr)] items-center gap-12 @5xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] @5xl:gap-8">
     <div class="grid max-w-[680px] gap-6">
       <p class="jo-type-caption font-semibold text-jo-accent-ink">{HERO.eyebrow}</p>
       <h1 class="jo-type-display">
@@ -28,7 +28,7 @@ import { cn } from "../lib/cn";
           groups.map((group, index) => (
             <Fragment>
               {index > 0 && " "}
-              <span class={cn("whitespace-nowrap", group === HERO.accent && "text-jo-muted")}>{group}</span>
+              <span class={cn("block whitespace-nowrap", group === HERO.accent && "text-jo-muted")}>{group}</span>
             </Fragment>
           ))
         }
@@ -38,10 +38,10 @@ import { cn } from "../lib/cn";
     </div>
     <div aria-hidden="true" class="flex justify-center @5xl:justify-end">
       <div class="relative flex items-start">
-        <div class="relative z-10 mt-16 w-[206px] @3xl:w-[247px] @5xl:w-[255px]">
+        <div class="relative z-10 mt-16 w-[min(206px,calc((100cqw-40px)*0.594))] @3xl:w-[247px] @5xl:w-[255px]">
           <Image src={duel} alt="" widths={[256, 512]} sizes="255px" loading="eager" class="h-auto w-full" {...front} />
         </div>
-        <div class="-ml-10 w-[181px] @3xl:-ml-1 @3xl:w-[222px] @5xl:w-[231px]">
+        <div class="-ml-[min(40px,calc((100cqw-40px)*0.115))] w-[min(181px,calc((100cqw-40px)*0.522))] @3xl:-ml-1 @3xl:w-[222px] @5xl:w-[231px]">
           <Image src={resultDark} alt="" widths={[232, 464]} sizes="231px" loading="eager" class="jo-only-dark h-auto w-full" {...back} />
           <Image src={resultLight} alt="" widths={[232, 464]} sizes="231px" loading="eager" class="jo-only-light h-auto w-full" {...back} />
         </div>

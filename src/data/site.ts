@@ -38,8 +38,8 @@ export const CTA: NavItem = { label: "Télécharger l'app", href: "/#telecharger
 
 export const HERO = {
   eyebrow: "Quiz en duel · iOS, Android, web",
-  title: ["Sept questions.", "Dix secondes."],
-  accent: "Un adversaire.",
+  title: ["Un adversaire.", "Sept questions."],
+  accent: "Dix secondes.",
   lede: "Choisis un sujet, défie un ami ou un joueur au hasard, et vois en direct qui répond le plus vite. Chaque victoire te rapproche du rang suivant.",
 } as const;
 
