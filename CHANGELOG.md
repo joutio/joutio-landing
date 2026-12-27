@@ -1,3 +1,9 @@
+## [0.0.3](https://github.com/joutio/joutio-landing/compare/v0.0.2...v0.0.3) (2026-12-27)
+
+### Bug Fixes
+
+* new slogan, no text overflow on small phones and steady rank strip ([e303d9e](https://github.com/joutio/joutio-landing/commit/e303d9e2d1d6a6a592859a732655338b24690d53))
+
 ## [0.0.2](https://github.com/joutio/joutio-landing/compare/v0.0.1...v0.0.2) (2026-12-26)
 
 ### Bug Fixes
