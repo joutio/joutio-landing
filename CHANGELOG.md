@@ -1,3 +1,9 @@
+## [0.0.4](https://github.com/joutio/joutio-landing/compare/v0.0.3...v0.0.4) (2026-12-27)
+
+### Bug Fixes
+
+* make the site header opaque, without backdrop blur ([eb2f23e](https://github.com/joutio/joutio-landing/commit/eb2f23eefecf7e29967a02ab3c7c8892e17f78ef))
+
 ## [0.0.3](https://github.com/joutio/joutio-landing/compare/v0.0.2...v0.0.3) (2026-12-27)
 
 ### Bug Fixes
