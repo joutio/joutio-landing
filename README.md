@@ -18,7 +18,7 @@ npm run check
 Copier `.env.example` vers `.env` :
 
 - `PUBLIC_WAITLIST_ENDPOINT` : endpoint de la liste d'attente Premium
-  (Brevo/Resend/BFF). Vide ⇒ repli `mailto:contact@joutio.com`.
+  (Brevo/Resend/BFF). Vide ⇒ repli `mailto:contacts@joutio.com`.
 - `PUBLIC_CONTACT_ENDPOINT` : endpoint du formulaire de contact.
 - `ANDROID_SHA256` : empreinte SHA-256 du keystore release, pour
   `/.well-known/assetlinks.json` (App Links Android).

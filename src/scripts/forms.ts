@@ -50,7 +50,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>("form[data-form]")
   const submit = form.querySelector<HTMLButtonElement>("button[type=submit]");
   const spinner = submit?.querySelector<SVGElement>("[data-loading]");
   const endpoint = form.dataset.endpoint?.trim() ?? "";
-  const fallbackEmail = form.dataset.fallbackEmail?.trim() ?? "contact@joutio.com";
+  const fallbackEmail = form.dataset.fallbackEmail?.trim() ?? "contacts@joutio.com";
   const kind = form.dataset.formKind ?? "form";
 
   // L'erreur s'efface dès la saisie.

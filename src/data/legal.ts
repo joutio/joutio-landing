@@ -18,7 +18,7 @@ export const LEGAL = {
   address: "[adresse complète]",
   director: "[Directeur de publication]",
   host: "[Hébergeur — nom, adresse, téléphone]",
-  contactEmail: "contact@joutio.com",
-  dpoEmail: "contact@joutio.com",
+  contactEmail: "contacts@joutio.com",
+  dpoEmail: "contacts@joutio.com",
   appUrl: "https://app.joutio.com",
 } as const;

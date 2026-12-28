@@ -11,7 +11,7 @@ export const SITE = {
     "Défie tes amis en duel de sept questions. Dix secondes pour répondre, un adversaire, un classement. Sur iOS, Android et le web.",
   url: "https://joutio.com",
   appUrl: "https://app.joutio.com",
-  email: "contact@joutio.com",
+  email: "contacts@joutio.com",
   locale: "fr_FR",
 } as const;
 
