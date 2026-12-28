@@ -1,3 +1,9 @@
+## [0.0.5](https://github.com/joutio/joutio-landing/compare/v0.0.4...v0.0.5) (2026-12-28)
+
+### Bug Fixes
+
+* use contacts@joutio.com as the contact address ([950a613](https://github.com/joutio/joutio-landing/commit/950a61399c4e6ce9d9dd58bcbac16b196f542789))
+
 ## [0.0.4](https://github.com/joutio/joutio-landing/compare/v0.0.3...v0.0.4) (2026-12-27)
 
 ### Bug Fixes
