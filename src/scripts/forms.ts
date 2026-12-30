@@ -1,5 +1,5 @@
 /**
- * Formulaires (`WaitlistForm`, `ContactForm`) : validation en ligne, envoi (bouton en chargement), confirmation à
+ * Formulaires (`WaitlistForm`, `ContactForm`, `NoticeForm`, `BugForm`) : validation en ligne, envoi (bouton en chargement), confirmation à
  * la place du formulaire, échec en ligne avec repli par e-mail. Sans endpoint configuré, ouvre le client mail.
  * Sans JavaScript, le formulaire part vers son `action`.
  */
@@ -23,6 +23,7 @@ function setError(control: Control, message: string | null) {
 function invalid(control: Control) {
   const value = control.value.trim();
   if (control.required && !value) return true;
+  if (control.minLength > 0 && value.length < control.minLength) return true;
   return control.type === "email" && value !== "" && !EMAIL.test(value);
 }
 
@@ -52,6 +53,8 @@ for (const form of document.querySelectorAll<HTMLFormElement>("form[data-form]")
   const endpoint = form.dataset.endpoint?.trim() ?? "";
   const fallbackEmail = form.dataset.fallbackEmail?.trim() ?? "contacts@joutio.com";
   const kind = form.dataset.formKind ?? "form";
+  const device = form.querySelector<HTMLInputElement>("input[data-user-agent]");
+  if (device) device.defaultValue = navigator.userAgent.slice(0, 300);
 
   // L'erreur s'efface dès la saisie.
   form.addEventListener("input", (event) => {
@@ -98,7 +101,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>("form[data-form]")
     try {
       let response: Response;
       if (form.dataset.json !== undefined) {
-        // API JSON (notifications de contenu) : cases à cocher en booléens.
+        // API JSON du serveur (contenu illicite, bug) : cases à cocher en booléens.
         const json: Record<string, string | boolean> = {};
         data.forEach((value, key) => (json[key] = String(value)));
         for (const box of form.querySelectorAll<HTMLInputElement>("input[type=checkbox]")) json[box.name] = box.checked;

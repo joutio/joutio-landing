@@ -1,0 +1,24 @@
+---
+/** Signaler un bug (`/site/signaler-un-bug` du lab) : formulaire à gauche, renvoi vers l'app à droite. */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BugForm from "../components/BugForm.astro";
+import InfoCard from "../components/InfoCard.astro";
+import PageHero from "../components/PageHero.astro";
+import SiteInner from "../components/SiteInner.astro";
+---
+
+<BaseLayout title="Signaler un bug" description="Quelque chose ne marche pas dans Joutio ? Décris le problème à l'équipe, sans compte.">
+  <PageHero eyebrow="Aide" title="Signaler un bug">
+    <Fragment slot="lede">Quelque chose ne marche pas comme prévu ? Décris-le, l’équipe s’en occupe.</Fragment>
+  </PageHero>
+  <SiteInner class="grid gap-10 pb-16 @5xl:grid-cols-[minmax(0,1fr)_360px] @5xl:pb-24">
+    <BugForm />
+    <div class="grid content-start gap-4">
+      <InfoCard title="Tu joues déjà ?">
+        <p class="jo-type-callout text-pretty text-jo-muted">
+          Depuis l’app, Réglages, Aide et à propos, Signaler un bug : tu peux y joindre une capture d’écran.
+        </p>
+      </InfoCard>
+    </div>
+  </SiteInner>
+</BaseLayout>

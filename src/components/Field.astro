@@ -14,11 +14,13 @@ interface Props {
   inputmode?: "email" | "text";
   required?: boolean;
   multiline?: boolean;
+  minlength?: number;
+  maxlength?: number;
   /** Message affiché quand le champ est invalide. */
   error: string;
   class?: string;
 }
-const { name, label, type = "text", placeholder, autocomplete, inputmode, required, multiline, error, class: className } = Astro.props;
+const { name, label, type = "text", placeholder, autocomplete, inputmode, required, multiline, minlength, maxlength, error, class: className } = Astro.props;
 const id = `field-${name}-${Math.random().toString(36).slice(2, 7)}`;
 const input = "jo-type-body min-w-0 flex-1 resize-none bg-transparent text-jo-text outline-none placeholder:text-jo-muted";
 import { cn } from "../lib/cn";
@@ -34,7 +36,7 @@ import { cn } from "../lib/cn";
   >
     {
       multiline ? (
-        <textarea id={id} name={name} rows="3" placeholder={placeholder} required={required} aria-describedby={`${id}-error`} data-error={error} class={input} />
+        <textarea id={id} name={name} rows="3" placeholder={placeholder} required={required} minlength={minlength} maxlength={maxlength} aria-describedby={`${id}-error`} data-error={error} class={input} />
       ) : (
         <input
           id={id}

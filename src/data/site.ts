@@ -242,6 +242,7 @@ export const FOOTER_LINKS: readonly { title: string; links: readonly NavItem[] }
       { label: "À propos", href: "/a-propos/" },
       { label: "Contact", href: "/contact/" },
       { label: "FAQ", href: "/faq/" },
+      { label: "Signaler un bug", href: "/signaler-un-bug/" },
     ],
   },
   {

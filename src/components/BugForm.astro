@@ -1,0 +1,64 @@
+---
+/**
+ * Formulaire « Signaler un bug » (`BugForm` du lab) : description, e-mail facultatif. Envoyé en JSON au serveur
+ * (`POST /api/public/bug-reports`), avec le navigateur ; sans JavaScript, repli par e-mail. `website` est un champ piège.
+ */
+import { SITE } from "../data/site";
+import { buttonStyles } from "../lib/button";
+import { cn } from "../lib/cn";
+import Field from "./Field.astro";
+import FormStatus from "./FormStatus.astro";
+import Icon from "./Icon.astro";
+
+// L'API publique du serveur par défaut : la release ne transmet pas de variable d'environnement à la construction.
+const endpoint = import.meta.env.PUBLIC_BUG_ENDPOINT || "https://api.joutio.com/api/public/bug-reports";
+---
+
+<div class="grid content-start gap-5" data-form-root>
+  <form
+    novalidate
+    class="grid content-start gap-5"
+    action={`mailto:${SITE.email}?subject=${encodeURIComponent("Signaler un bug")}`}
+    method="post"
+    enctype="text/plain"
+    data-form
+    data-json
+    data-endpoint={endpoint}
+    data-fallback-email={SITE.email}
+    data-form-kind="bug"
+  >
+    <Field
+      name="description"
+      label="Que se passe-t-il ?"
+      multiline
+      placeholder="Ce que tu faisais, ce que tu attendais et ce qui est arrivé"
+      required
+      minlength={10}
+      maxlength={2000}
+      error="Décris le problème en quelques mots (10 caractères au moins)."
+    />
+    <Field
+      name="email"
+      label="E-mail (facultatif)"
+      type="email"
+      inputmode="email"
+      autocomplete="email"
+      placeholder="manon@mail.fr"
+      error="Cette adresse e-mail est incomplète."
+    />
+    <input type="hidden" name="device" data-user-agent />
+    <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+    <p class="jo-type-caption text-pretty text-jo-muted">
+      Ton navigateur est joint pour nous aider à reproduire le problème. Ton e-mail ne sert qu’à te répondre.
+    </p>
+    <button type="submit" class={cn(buttonStyles({ size: "L" }), "justify-self-start")}>
+      <Icon name="circle-notch" class="jo-spin" data-loading hidden />
+      Envoyer le signalement
+    </button>
+    <FormStatus fallbackEmail={SITE.email} failure="L'envoi a échoué. Réessaie, ou écris directement à" />
+  </form>
+  <p role="status" class="jo-type-callout flex items-start gap-2 text-jo-text" hidden data-form-success>
+    <Icon name="check-circle" weight="fill" class="mt-px flex-none text-jo-correct" />
+    <span>Merci. Notre équipe va l’examiner.</span>
+  </p>
+</div>
