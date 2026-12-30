@@ -1,7 +1,7 @@
 ---
 /**
  * Formulaire de notification de contenu illicite (LCEN art. 6-I-5, DSA art. 16) : identité du notifiant, qualité,
- * contenu visé, motif, description, justification des droits, déclaration de bonne foi. Envoyé en JSON au BFF
+ * contenu visé, motif, description, justification des droits, déclaration de bonne foi. Envoyé en JSON au serveur
  * (`POST /api/public/content-notices`) ; sans endpoint, repli par e-mail. `website` est un champ piège.
  */
 import { SITE } from "../data/site";
@@ -11,7 +11,7 @@ import Field from "./Field.astro";
 import FormStatus from "./FormStatus.astro";
 import Icon from "./Icon.astro";
 
-// L'API publique du BFF par défaut : la release ne transmet pas de variable d'environnement à la construction.
+// L'API publique du serveur par défaut : la release ne transmet pas de variable d'environnement à la construction.
 const endpoint = import.meta.env.PUBLIC_NOTICE_ENDPOINT || "https://api.joutio.com/api/public/content-notices";
 const chip =
   "jo-type-callout jo-transition relative inline-flex h-8 flex-none cursor-pointer items-center gap-2 rounded-jo-full bg-jo-raised px-3 whitespace-nowrap text-jo-text after:absolute after:inset-x-0 after:-inset-y-1.5 active:opacity-60 has-[:checked]:bg-jo-text has-[:checked]:font-semibold has-[:checked]:text-jo-bg has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-jo-text";

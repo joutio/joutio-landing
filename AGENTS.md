@@ -5,7 +5,7 @@ Lire : `../../AGENTS.md`, puis `design/specs/site-kit.md`.
 ## Rôle
 
 Landing publique de Joutio (marketing, FAQ, Premium « bientôt » avec liste d'attente, contact, pages
-légales, deep link `/join/{roomId}`). **Aucune logique métier** : le BFF reste la seule surface
+légales, deep link `/join/{roomId}`). **Aucune logique métier** : le serveur reste la seule surface
 applicative.
 
 ## Source de design
