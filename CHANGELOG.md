@@ -1,3 +1,9 @@
+## [0.1.0](https://github.com/joutio/joutio-landing/compare/v0.0.5...v0.1.0) (2026-12-30)
+
+### Features
+
+* add the bug report page ([4a7c5e0](https://github.com/joutio/joutio-landing/commit/4a7c5e07ba500596434510fc96320a08a52c6675))
+
 ## [0.0.5](https://github.com/joutio/joutio-landing/compare/v0.0.4...v0.0.5) (2026-12-28)
 
 ### Bug Fixes
